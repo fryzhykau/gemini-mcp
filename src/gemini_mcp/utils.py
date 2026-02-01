@@ -4,9 +4,28 @@ import base64
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from google import genai
 from PIL import Image
 
+
+def _load_env():
+    """Load environment variables from .env file."""
+    # Try loading from package directory first
+    package_dir = Path(__file__).parent.parent.parent
+    env_file = package_dir / ".env"
+    if env_file.exists():
+        load_dotenv(env_file)
+        return
+
+    # Fall back to current working directory
+    cwd_env = Path.cwd() / ".env"
+    if cwd_env.exists():
+        load_dotenv(cwd_env)
+
+
+# Load .env on module import
+_load_env()
 
 _client: genai.Client | None = None
 

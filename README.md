@@ -13,8 +13,19 @@ An MCP (Model Context Protocol) server that exposes Google Gemini capabilities a
 
 1. Make sure you have `uv` installed
 2. Get a Google API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+3. Set up your API key (choose one method):
+   - Create a `.env` file in the project directory with `GOOGLE_API_KEY=your-key`
+   - Or set `GOOGLE_API_KEY` as a system environment variable
 
-## Claude Code Configuration
+## Setup
+
+### Option 1: Using `claude mcp add` (Recommended)
+
+```bash
+claude mcp add gemini-mcp uv run --directory /path/to/gemini-mcp gemini-mcp
+```
+
+### Option 2: Manual Configuration
 
 Add to `~/.claude/settings.json`:
 
@@ -23,16 +34,25 @@ Add to `~/.claude/settings.json`:
   "mcpServers": {
     "gemini": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/gemini-mcp", "gemini-mcp"],
-      "env": {
-        "GOOGLE_API_KEY": "your-api-key-here"
-      }
+      "args": ["run", "--directory", "/path/to/gemini-mcp", "gemini-mcp"]
     }
   }
 }
 ```
 
 Replace `/path/to/gemini-mcp` with the actual path to this directory.
+
+## API Key Configuration
+
+The server looks for `GOOGLE_API_KEY` in this order:
+1. `.env` file in the project directory
+2. System environment variables
+
+Create a `.env` file:
+```bash
+cp .env.example .env
+# Edit .env and add your API key
+```
 
 ## Environment Variables
 
